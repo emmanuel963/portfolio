@@ -1172,6 +1172,86 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .project-skills { font-size: 0.85rem; }
 .project-body .cert-actions { margin-top: auto; padding-top: 6px; width: 100%; }
 
+/* Documents de labs repliables dans une carte projet (<details class="lab-list">) */
+.lab-list {
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  background: var(--bg-elevated);
+  overflow: hidden;
+}
+.lab-list > summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: background-color var(--transition-fast);
+}
+.lab-list > summary::-webkit-details-marker { display: none; }
+.lab-list > summary::after {
+  content: "▾";
+  color: rgb(var(--g-rgb, var(--accent-rgb)));
+  transition: transform var(--transition-fast);
+}
+.lab-list > summary:hover { background: rgba(var(--g-rgb, var(--accent-rgb)), 0.1); }
+.lab-list[open] > summary { border-bottom: 1px solid var(--border-color); }
+.lab-list[open] > summary::after { transform: rotate(180deg); }
+
+.lab-items { counter-reset: lab; padding: 6px; }
+
+/* Chaque lab : numéro + titre sur la 1re ligne, boutons Ouvrir / Télécharger dessous */
+.lab-item {
+  counter-increment: lab;
+  display: grid;
+  grid-template-columns: 24px 1fr;
+  align-items: start;
+  gap: 8px 10px;
+  padding: 10px 8px;
+  border-radius: 6px;
+  transition: background-color var(--transition-fast);
+}
+.lab-item + .lab-item { border-top: 1px solid var(--border-color); border-radius: 0; }
+.lab-item:hover { background: rgba(var(--g-rgb, var(--accent-rgb)), 0.08); }
+.lab-item::before {
+  content: counter(lab);
+  width: 24px; height: 24px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 50%;
+  font-size: 0.72rem;
+  font-weight: 700;
+  background: rgba(var(--g-rgb, var(--accent-rgb)), 0.16);
+  color: rgb(var(--g-rgb, var(--accent-rgb)));
+}
+.lab-name { font-size: 0.85rem; line-height: 1.4; color: var(--text-primary); padding-top: 2px; }
+.lab-actions { grid-column: 2; display: flex; flex-wrap: wrap; gap: 8px; }
+
+.lab-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 14px;
+  border-radius: 6px;
+  border: 1px solid rgba(var(--g-rgb, var(--accent-rgb)), 0.5);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: rgb(var(--g-rgb, var(--accent-rgb)));
+  transition: background-color var(--transition-fast), transform var(--transition-fast), filter var(--transition-fast);
+}
+.lab-btn:hover { background: rgba(var(--g-rgb, var(--accent-rgb)), 0.16); transform: translateY(-1px); }
+
+/* « Ouvrir » : bouton plein, bien visible */
+.lab-btn--open {
+  background: rgb(var(--g-rgb, var(--accent-rgb)));
+  border-color: transparent;
+  color: var(--bg-primary);
+}
+.lab-btn--open:hover { background: rgb(var(--g-rgb, var(--accent-rgb))); filter: brightness(1.1); }
+
 
 /* ==========================================================================
    12. CERTIFICATIONS
